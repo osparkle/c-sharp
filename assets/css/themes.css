@@ -1,0 +1,81 @@
+/* =========================================================================
+   BUI-CSC 307: Programming with C#
+   Theme Tokens & Light / Dark Mode System
+   Bowen University Academic Palette: Deep Navy, Royal Purple & Sky Blue
+   ========================================================================= */
+
+:root,
+[data-theme="light"] {
+  --bui-navy: #0f2547;
+  --bui-navy-dark: #091933;
+  --bui-navy-soft: #1a3a6c;
+  --bui-purple: #5b2c83;
+  --bui-purple-soft: #7439a7;
+  --bui-accent: #1d9bf0;
+  --bui-accent-soft: #e6f4fe;
+
+  --bg-app: #f4f6fb;
+  --bg-surface: #ffffff;
+  --bg-subtle: #edf1f8;
+  --bg-lecturer: linear-gradient(135deg, #f3f7ff 0%, #f6effc 100%);
+  --border-lecturer: #c9d8f4;
+
+  --text-primary: #142038;
+  --text-secondary: #4a5975;
+  --text-muted: #6c7a94;
+
+  --border-color: #dde3ef;
+  --shadow-card: 0 2px 10px rgba(15, 37, 71, 0.06);
+  --shadow-elevated: 0 10px 30px rgba(15, 37, 71, 0.12);
+
+  --code-bg: #0d1626;
+  --code-header: #162238;
+  --code-text: #e6edf7;
+  --code-border: #243554;
+
+  --status-success: #138a52;
+  --status-success-bg: #e8f7ef;
+  --status-warn: #b86b00;
+  --status-warn-bg: #fff5e5;
+  --status-danger: #c92a2a;
+  --status-danger-bg: #fdecec;
+
+  --sidebar-width: 288px;
+  --topbar-height: 62px;
+}
+
+[data-theme="dark"] {
+  --bui-navy: #244b86;
+  --bui-navy-dark: #0b1424;
+  --bui-navy-soft: #3160a8;
+  --bui-purple: #8b5cf6;
+  --bui-purple-soft: #a78bfa;
+  --bui-accent: #38bdf8;
+  --bui-accent-soft: rgba(56, 189, 248, 0.14);
+
+  --bg-app: #0b1220;
+  --bg-surface: #131d31;
+  --bg-subtle: #1a2740;
+  --bg-lecturer: linear-gradient(135deg, rgba(36, 75, 134, 0.28) 0%, rgba(139, 92, 246, 0.22) 100%);
+  --border-lecturer: #2c436b;
+
+  --text-primary: #ecf2fc;
+  --text-secondary: #b3c2dc;
+  --text-muted: #8496b5;
+
+  --border-color: #243451;
+  --shadow-card: 0 4px 14px rgba(0, 0, 0, 0.35);
+  --shadow-elevated: 0 12px 34px rgba(0, 0, 0, 0.5);
+
+  --code-bg: #080e1a;
+  --code-header: #101b2f;
+  --code-text: #e6edf7;
+  --code-border: #1f3150;
+
+  --status-success: #34d399;
+  --status-success-bg: rgba(52, 211, 153, 0.15);
+  --status-warn: #fbbf24;
+  --status-warn-bg: rgba(251, 191, 36, 0.15);
+  --status-danger: #f87171;
+  --status-danger-bg: rgba(248, 113, 113, 0.15);
+}

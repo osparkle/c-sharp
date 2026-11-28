@@ -1,0 +1,66 @@
+/* =========================================================================
+   BUI-CSC 307: Programming with C#
+   Responsive Layout Rules (Desktop, Tablet & Mobile)
+   ========================================================================= */
+
+.sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.48);
+  z-index: 1015;
+  display: none;
+}
+
+.sidebar-backdrop.show {
+  display: block;
+}
+
+@media (max-width: 991.98px) {
+  .app-sidebar {
+    transform: translateX(-100%);
+    width: 280px;
+    box-shadow: var(--shadow-elevated);
+  }
+
+  .app-sidebar.mobile-open {
+    transform: translateX(0);
+  }
+
+  .app-main {
+    margin-left: 0;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .topbar-search-wrap {
+    width: 210px;
+    max-width: 42vw;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .brand-titles small {
+    display: none;
+  }
+
+  .brand-titles h1 {
+    font-size: 0.86rem;
+  }
+
+  .topbar-search-wrap {
+    display: none;
+  }
+
+  .surface-card {
+    padding: 1rem;
+  }
+
+  .course-hero {
+    padding: 1.2rem;
+  }
+
+  .lecturer-callout {
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+}

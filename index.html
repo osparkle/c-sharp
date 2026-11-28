@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="BUI-CSC 307: Programming with C# — Interactive Learning and Examination Preparation Platform. Lecturer: Simeon A. Adedokun, Bowen University, Iwo, Nigeria." />
+  <title>BUI-CSC 307: Programming with C# | Interactive Learning Platform</title>
+
+  <!-- Bootstrap 5.3 CSS & Bootstrap Icons (with resilient local CSS fallback) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" crossorigin="anonymous" />
+
+  <!-- Highlight.js Dark Theme (with built-in tokenizer fallback in utilities.js) -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/vs2015.min.css" rel="stylesheet" crossorigin="anonymous" />
+
+  <!-- Platform Custom Styles -->
+  <link rel="stylesheet" href="assets/css/themes.css" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/responsive.css" />
+</head>
+<body>
+  <!-- Top Academic Navigation Bar -->
+  <header class="app-topbar" role="banner">
+    <div class="brand-cluster">
+      <button class="btn btn-sm btn-outline-light d-lg-none me-1" type="button"
+              aria-label="Toggle Course Navigation" onclick="CSC307_NAV.toggleMobileSidebar()">
+        <i class="bi bi-list fs-5"></i>
+      </button>
+      <div class="bui-crest-badge" aria-hidden="true">C#</div>
+      <div class="brand-titles" style="cursor:pointer;" onclick="CSC307_NAV.go('dashboard')">
+        <h1>BUI-CSC 307: PROGRAMMING WITH C#</h1>
+        <small>Lecturer: Simeon A. Adedokun &bull; Bowen University, Iwo, Nigeria &bull; <em>Learn. Practise. Build. Assess. Excel.</em></small>
+      </div>
+    </div>
+
+    <div class="d-flex align-items-center gap-2">
+      <!-- Global Search -->
+      <div class="topbar-search-wrap" role="search">
+        <i class="bi bi-search topbar-search-icon" aria-hidden="true"></i>
+        <input type="search" id="globalSearchInput" class="topbar-search-input"
+               placeholder="Search modules, C# topics, glossary..."
+               aria-label="Search course content"
+               oninput="CSC307_NAV.handleGlobalSearch(this.value)" />
+        <div id="globalSearchDropdown" class="search-dropdown" role="listbox"></div>
+      </div>
+
+      <button class="btn btn-sm btn-outline-light" type="button" title="Personalise Learning Style &amp; Depth"
+              onclick="CSC307_APP.openOnboarding()">
+        <i class="bi bi-person-sliders"></i>
+        <span class="d-none d-md-inline ms-1">Pathway</span>
+      </button>
+
+      <button class="btn btn-sm btn-outline-light" type="button" aria-label="Switch Light or Dark Theme"
+              title="Toggle Light / Dark Theme" onclick="CSC307_APP.toggleTheme()">
+        <i id="themeToggleIcon" class="bi bi-moon-stars-fill"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebarBackdrop" class="sidebar-backdrop" onclick="CSC307_NAV.closeMobileSidebar()"></div>
+
+  <!-- Module & Hub Navigation Sidebar -->
+  <aside id="appSidebar" class="app-sidebar" aria-label="Course Modules and Platform Navigation"></aside>
+
+  <!-- Main Dynamic Workspace -->
+  <main class="app-main" role="main">
+    <div id="mainContentContainer" class="content-container">
+      <noscript>
+        <div class="alert alert-warning">Please enable JavaScript in your browser to run the BUI-CSC 307 Interactive Learning Platform.</div>
+      </noscript>
+    </div>
+  </main>
+
+  <!-- Welcome & Personalised Pathway Onboarding Modal -->
+  <div id="onboardingBackdrop" class="onboarding-backdrop" role="dialog" aria-modal="true" aria-labelledby="onboardingTitle">
+    <div class="onboarding-dialog">
+      <div class="d-flex justify-content-between align-items-start mb-2">
+        <div>
+          <span class="badge bg-primary mb-1">College of Computing Studies &bull; Department of Software Engineering</span>
+          <h2 id="onboardingTitle" class="h4 fw-bold mb-0">Welcome to BUI-CSC 307: Programming with C#</h2>
+        </div>
+        <button type="button" class="btn-close" aria-label="Close" onclick="CSC307_APP.dismissOnboarding()"></button>
+      </div>
+
+      <div class="lecturer-callout py-2 px-3 my-3">
+        <div class="lecturer-avatar">SAA</div>
+        <div class="small">
+          <div class="lecturer-meta">Simeon A. Adedokun &mdash; Course Lecturer</div>
+          "Welcome to our interactive digital classroom! Tell me how you prefer to study so I can tailor your explanations, demonstrations, visual diagrams, and examination readiness pathway. You can change these settings at any time."
+        </div>
+      </div>
+
+      <div class="row g-2 mb-3">
+        <div class="col-sm-6">
+          <label class="form-label small fw-bold mb-1" for="onboardName">Your Display Name</label>
+          <input type="text" id="onboardName" class="form-control form-control-sm" placeholder="e.g., Felix Adedokun" />
+        </div>
+        <div class="col-sm-6">
+          <label class="form-label small fw-bold mb-1" for="onboardMatric">Matriculation Number (Optional)</label>
+          <input type="text" id="onboardMatric" class="form-control form-control-sm" placeholder="e.g., 22/CSC/0045" />
+        </div>
+      </div>
+
+      <div class="small fw-bold mb-2">1. Choose Your Preferred Learning Approach:</div>
+      <div class="row g-2 mb-3">
+        <div class="col-sm-6 col-md-4">
+          <div class="pref-card selected" data-style-choice="balanced" onclick="CSC307_APP.selectStyle('balanced')">
+            <div class="fw-bold small"><i class="bi bi-layers text-primary me-1"></i>E. Balanced Learning</div>
+            <div class="small text-muted">Combines explanations, code demos, diagrams &amp; quizzes.</div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-md-4">
+          <div class="pref-card" data-style-choice="conceptual" onclick="CSC307_APP.selectStyle('conceptual')">
+            <div class="fw-bold small"><i class="bi bi-book text-primary me-1"></i>A. Conceptual</div>
+            <div class="small text-muted">Detailed definitions, principles &amp; theoretical comparisons.</div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-md-4">
+          <div class="pref-card" data-style-choice="practical" onclick="CSC307_APP.selectStyle('practical')">
+            <div class="fw-bold small"><i class="bi bi-code-slash text-primary me-1"></i>B. Practical</div>
+            <div class="small text-muted">Prioritises C# code demonstrations, debugging &amp; labs.</div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-md-6">
+          <div class="pref-card" data-style-choice="visual" onclick="CSC307_APP.selectStyle('visual')">
+            <div class="fw-bold small"><i class="bi bi-diagram-3 text-primary me-1"></i>C. Visual Learning</div>
+            <div class="small text-muted">Highlights flowcharts, architecture SVGs &amp; tables.</div>
+          </div>
+        </div>
+        <div class="col-sm-12 col-md-6">
+          <div class="pref-card" data-style-choice="exam" onclick="CSC307_APP.selectStyle('exam')">
+            <div class="fw-bold small"><i class="bi bi-award text-primary me-1"></i>D. Examination Preparation</div>
+            <div class="small text-muted">Spotlights high-yield distinctions, pitfalls &amp; timed mocks.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="small fw-bold mb-2">2. Select Instructional Depth:</div>
+      <div class="row g-2 mb-3">
+        <div class="col-sm-4">
+          <div class="pref-card" data-depth-choice="beginner" onclick="CSC307_APP.selectDepth('beginner')">
+            <div class="fw-bold small">Beginner</div>
+            <div class="small text-muted">Extra foundational analogies &amp; guided steps.</div>
+          </div>
+        </div>
+        <div class="col-sm-4">
+          <div class="pref-card selected" data-depth-choice="intermediate" onclick="CSC307_APP.selectDepth('intermediate')">
+            <div class="fw-bold small">Intermediate</div>
+            <div class="small text-muted">Standard BUI-CSC 307 undergraduate depth.</div>
+          </div>
+        </div>
+        <div class="col-sm-4">
+          <div class="pref-card" data-depth-choice="advanced" onclick="CSC307_APP.selectDepth('advanced')">
+            <div class="fw-bold small">Advanced</div>
+            <div class="small text-muted">Deeper runtime analysis &amp; challenge tasks.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+        <small class="text-muted">Saved locally in this browser (no account or server required).</small>
+        <button type="button" class="btn btn-primary btn-sm px-3" onclick="CSC307_APP.completeOnboarding()">
+          Start Learning <i class="bi bi-arrow-right ms-1"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Stack -->
+  <div id="toastStack" class="toast-stack" aria-live="polite"></div>
+
+  <!-- Optional CDN Enhancements (Platform degrades gracefully offline if unavailable) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/csharp.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" crossorigin="anonymous"></script>
+
+  <!-- Course Data Layer -->
+  <script src="data/references.js"></script>
+  <script src="data/glossary.js"></script>
+  <script src="data/course-content-part1.js"></script>
+  <script src="data/course-content.js"></script>
+  <script src="data/questions.js"></script>
+  <script src="data/practical-exercises.js"></script>
+
+  <!-- Application Logic Layer -->
+  <script src="assets/js/utilities.js"></script>
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/progress.js"></script>
+  <script src="assets/js/lessons.js"></script>
+  <script src="assets/js/practical-lab.js"></script>
+  <script src="assets/js/assessments.js"></script>
+  <script src="assets/js/analytics.js"></script>
+  <script src="assets/js/navigation.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
